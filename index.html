@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>একটা কথা ছিল ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: "Noto Sans Bengali", sans-serif;
+    background: radial-gradient(circle at center, #3b0a24, #12000c 70%);
+    color: white;
+}
+
+/* Background hearts */
+.hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 20px;
+    animation: float 8s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) scale(0.7) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-110vh) scale(1.4) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Main box */
+.container {
+    width: 100%;
+    max-width: 550px;
+    min-height: 100vh;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.card {
+    width: 100%;
+    padding: 40px 25px;
+    text-align: center;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 0 40px rgba(255,0,100,0.25);
+}
+
+.big-heart {
+    font-size: 70px;
+    animation: beat 1.2s infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes beat {
+    0%,100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.message {
+    min-height: 120px;
+    font-size: 20px;
+    line-height: 1.8;
+    color: #ffe4ee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+button {
+    margin-top: 25px;
+    border: none;
+    padding: 14px 35px;
+    border-radius: 50px;
+    font-size: 18px;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(135deg, #ff2d75, #ff0055);
+    box-shadow: 0 8px 25px rgba(255,0,90,0.35);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Final */
+.final {
+    display: none;
+}
+
+.final h1 {
+    font-size: 35px;
+    color: #ff5b91;
+}
+
+.yes {
+    background: linear-gradient(135deg,#ff2d75,#ff0055);
+}
+
+.think {
+    background: rgba(255,255,255,0.15);
+}
+
+.signature {
+    margin-top: 25px;
+    font-size: 15px;
+    color: #ffb5cc;
+}
+
+/* Mobile */
+@media(max-width:480px) {
+    .card {
+        padding: 35px 20px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .message {
+        font-size: 18px;
+    }
+
+    .big-heart {
+        font-size: 60px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+
+    <div class="card" id="card">
+
+        <div class="big-heart">❤️</div>
+
+        <h1 id="title">একটা ছোট্ট কথা ছিল...</h1>
+
+        <div class="message" id="message">
+            তোমাকে একটা ছোট্ট জিনিস দেখানোর জন্যই এই লিংকটা তৈরি করেছি।
+        </div>
+
+        <button onclick="nextPage()">Next ❤️</button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const pages = [
+
+    {
+        title: "একটা ছোট্ট কথা ছিল... ❤️",
+        text: "তোমাকে একটা ছোট্ট জিনিস দেখানোর জন্যই এই লিংকটা তৈরি করেছি।"
+    },
+
+    {
+        title: "জানো? 🌸",
+        text: "কিছু মানুষ আমাদের জীবনে হঠাৎ করে আসে... কিন্তু আসার পর ধীরে ধীরে খুব গুরুত্বপূর্ণ হয়ে যায়।"
+    },
+
+    {
+        title: "তুমিও ঠিক তেমনই... 💕",
+        text: "কখন যে তোমার সাথে কথা বলা আমার দিনের একটা সুন্দর অংশ হয়ে গেছে, সেটা আমিও বুঝতে পারিনি।"
+    },
+
+    {
+        title: "একটা ব্যাপার বলি? 🥺",
+        text: "তোমার একটা মেসেজ, একটা হাসি কিংবা সামান্য একটু কথা... আমার পুরো দিনটা ভালো করে দিতে পারে।"
+    },
+
+    {
+        title: "অনেকদিন ধরে ভাবছি... 💭",
+        text: "কথাটা কীভাবে বলব, সেটা বুঝতে পারছিলাম না। তাই শেষ পর্যন্ত এই ছোট্ট সারপ্রাইজটা বানালাম।"
+    },
+
+    {
+        title: "এবার আসল কথাটা... ❤️",
+        text: "হয়তো কথাটা শুনে তুমি অবাক হতে পারো..."
+    },
+
+    {
+        title: "আমি তোমাকে ভালোবাসি। ❤️",
+        text: "অনেকটা সত্যি করে, মন থেকে। তোমাকে আমার জীবনের একটা বিশেষ মানুষ হিসেবে চাই।"
+    }
+
+];
+
+let current = 0;
+
+function nextPage() {
+
+    current++;
+
+    if(current < pages.length) {
+
+        document.getElementById("title").style.opacity = 0;
+        document.getElementById("message").style.opacity = 0;
+
+        setTimeout(() => {
+
+            document.getElementById("title").innerText =
+                pages[current].title;
+
+            document.getElementById("message").innerText =
+                pages[current].text;
+
+            document.getElementById("title").style.opacity = 1;
+            document.getElementById("message").style.opacity = 1;
+
+        }, 350);
+
+    } else {
+
+        showFinal();
+
+    }
+}
+
+function showFinal() {
+
+    const card = document.getElementById("card");
+
+    card.innerHTML = `
+
+        <div class="big-heart">💖</div>
+
+        <div class="final" style="display:block">
+
+            <h1>আমি তোমাকে ভালোবাসি ❤️</h1>
+
+            <div class="message">
+                তুমি কি আমার সাথে এই সুন্দর গল্পটা শুরু করতে চাও?
+            </div>
+
+            <div class="buttons">
+
+                <button class="yes" onclick="yesAnswer()">
+                    হ্যাঁ ❤️
+                </button>
+
+                <button class="think" onclick="thinkAnswer()">
+                    একটু ভাবি 🙈
+                </button>
+
+            </div>
+
+            <div class="signature">
+                শুধু তোমার জন্য তৈরি করা এই ছোট্ট সারপ্রাইজটা। ❤️
+            </div>
+
+        </div>
+    `;
+}
+
+function yesAnswer() {
+
+    document.getElementById("card").innerHTML = `
+
+        <div class="big-heart">🥰</div>
+
+        <h1>তাহলে... ❤️</h1>
+
+        <div class="message">
+            আজকের দিনটা আমার কাছে সত্যিই বিশেষ হয়ে গেল।<br><br>
+            তোমাকে পেয়ে আমি সত্যিই ভাগ্যবান। ❤️
+        </div>
+
+        <div class="big-heart">💖</div>
+    `;
+
+    createHearts(30);
+}
+
+function thinkAnswer() {
+
+    document.getElementById("card").innerHTML = `
+
+        <div class="big-heart">🥺</div>
+
+        <h1>ঠিক আছে... ❤️</h1>
+
+        <div class="message">
+            সময় নাও।<br><br>
+            শুধু এটুকু মনে রেখো...<br>
+            কথাটা আমি একদম মন থেকে বলেছি। ❤️
+        </div>
+
+        <button onclick="location.reload()">
+            আবার শুরু থেকে দেখো 💕
+        </button>
+    `;
+}
+
+/* Floating hearts */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const emojis = ["❤️","💕","💖","💗","💓","🌸"];
+
+    heart.innerHTML =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+    heart.style.left =
+        Math.random() * 100 + "%";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    document.getElementById("hearts").appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+}
+
+function createHearts(number) {
+
+    for(let i = 0; i < number; i++) {
+
+        setTimeout(() => {
+            createHeart();
+        }, i * 100);
+    }
+}
+
+setInterval(createHeart, 600);
+
+</script>
+
+</body>
+</html>
