@@ -3,69 +3,586 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>একটা কথা ছিল ❤️</title>
+
+<title>আইরিনের জন্য ❤️</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-body {
-    min-height: 100vh;
-    overflow: hidden;
-    font-family: "Noto Sans Bengali", sans-serif;
-    background: radial-gradient(circle at center, #3b0a24, #12000c 70%);
-    color: white;
+html{
+    scroll-behavior:smooth;
 }
 
-/* Background hearts */
-.hearts {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
+body{
+    font-family:'Noto Serif Bengali',serif;
+    background:#08030a;
+    color:#fff;
+    overflow-x:hidden;
 }
 
-.heart {
-    position: absolute;
-    bottom: -50px;
-    font-size: 20px;
-    animation: float 8s linear infinite;
-    opacity: 0.7;
+/* Background */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at 20% 20%,rgba(255,40,100,.18),transparent 35%),
+    radial-gradient(circle at 80% 70%,rgba(150,30,100,.15),transparent 35%);
+    pointer-events:none;
+    z-index:-2;
 }
 
-@keyframes float {
-    0% {
-        transform: translateY(0) scale(0.7) rotate(0deg);
-        opacity: 0;
+/* Floating hearts */
+.hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+}
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    font-size:22px;
+    opacity:.6;
+    animation:rise linear infinite;
+}
+
+@keyframes rise{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
     }
-    20% {
-        opacity: 0.8;
+    15%{
+        opacity:.7;
     }
-    100% {
-        transform: translateY(-110vh) scale(1.4) rotate(360deg);
-        opacity: 0;
+    100%{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
     }
 }
 
-/* Main box */
-.container {
-    width: 100%;
-    max-width: 550px;
-    min-height: 100vh;
-    margin: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 25px;
+/* Main */
+.container{
+    width:100%;
+    max-width:700px;
+    margin:auto;
+    padding:25px 18px 60px;
+    position:relative;
+    z-index:2;
 }
 
-.card {
-    width: 100%;
-    padding: 40px 25px;
-    text-align: center;
+/* Opening */
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.hero-box{
+    width:100%;
+    padding:35px 20px;
+    border:1px solid rgba(255,100,150,.25);
+    border-radius:30px;
+    background:rgba(255,255,255,.045);
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 60px rgba(255,0,90,.12);
+}
+
+.small{
+    color:#ff9fbd;
+    font-size:15px;
+    margin-bottom:18px;
+}
+
+.hero h1{
+    font-size:42px;
+    line-height:1.35;
+    margin-bottom:18px;
+}
+
+.hero h1 span{
+    color:#ff5d91;
+}
+
+.hero p{
+    color:#e7cfd7;
+    line-height:2;
+    font-size:16px;
+}
+
+.scroll{
+    margin-top:35px;
+    color:#ff8eb0;
+    animation:bounce 1.7s infinite;
+}
+
+@keyframes bounce{
+    50%{transform:translateY(10px);}
+}
+
+/* Sections */
+.section{
+    margin:35px 0;
+    padding:30px 22px;
+    border-radius:25px;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.09);
+    box-shadow:0 15px 50px rgba(0,0,0,.25);
+}
+
+.section-title{
+    text-align:center;
+    color:#ff82a9;
+    font-size:25px;
+    margin-bottom:22px;
+}
+
+.story{
+    font-size:17px;
+    line-height:2.15;
+    color:#f4e7eb;
+}
+
+.highlight{
+    color:#ff9fbd;
+    font-weight:600;
+}
+
+/* Timeline */
+.timeline{
+    position:relative;
+    padding-left:20px;
+}
+
+.timeline::before{
+    content:"";
+    position:absolute;
+    left:5px;
+    top:0;
+    bottom:0;
+    width:2px;
+    background:linear-gradient(#ff4d82,transparent);
+}
+
+.event{
+    position:relative;
+    padding:5px 0 25px 25px;
+}
+
+.event::before{
+    content:"❤️";
+    position:absolute;
+    left:-8px;
+    top:0;
+    font-size:16px;
+}
+
+.year{
+    color:#ff6e9a;
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+/* Letter */
+.letter{
+    font-size:17px;
+    line-height:2.2;
+    color:#f6e8ed;
+}
+
+.signature{
+    text-align:right;
+    margin-top:25px;
+    color:#ff91b3;
+    font-size:19px;
+}
+
+/* Question */
+.question{
+    text-align:center;
+    padding:40px 20px;
+}
+
+.question h2{
+    font-size:29px;
+    line-height:1.6;
+    margin-bottom:15px;
+}
+
+.question p{
+    color:#d8bec8;
+    line-height:1.9;
+    margin-bottom:25px;
+}
+
+.buttons{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+button{
+    border:0;
+    border-radius:50px;
+    padding:15px 20px;
+    font-family:inherit;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.yes{
+    background:linear-gradient(135deg,#ff3f78,#ff75a1);
+    color:white;
+    box-shadow:0 8px 25px rgba(255,40,100,.25);
+}
+
+.think{
+    background:rgba(255,255,255,.08);
+    color:#ffd7e2;
+    border:1px solid rgba(255,255,255,.15);
+}
+
+button:active{
+    transform:scale(.96);
+}
+
+/* Response */
+#response{
+    display:none;
+    margin-top:25px;
+    padding:20px;
+    border-radius:20px;
+    background:rgba(255,70,120,.1);
+    border:1px solid rgba(255,100,150,.25);
+    text-align:center;
+    line-height:2;
+}
+
+/* Music */
+.music{
+    text-align:center;
+    margin:25px 0;
+}
+
+.music button{
+    background:rgba(255,255,255,.08);
+    color:#ffd8e3;
+    border:1px solid rgba(255,130,160,.25);
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    color:#9e7d89;
+    font-size:13px;
+    line-height:2;
+    padding:30px 10px;
+}
+
+/* Mobile */
+@media(max-width:480px){
+    .hero h1{
+        font-size:34px;
+    }
+
+    .section{
+        padding:25px 18px;
+    }
+
+    .story,
+    .letter{
+        font-size:16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts">
+    <div class="heart" style="left:5%;animation-duration:9s;">❤️</div>
+    <div class="heart" style="left:15%;animation-duration:12s;animation-delay:2s;">💕</div>
+    <div class="heart" style="left:28%;animation-duration:10s;animation-delay:4s;">💗</div>
+    <div class="heart" style="left:43%;animation-duration:14s;animation-delay:1s;">❤️</div>
+    <div class="heart" style="left:58%;animation-duration:11s;animation-delay:5s;">💖</div>
+    <div class="heart" style="left:72%;animation-duration:13s;animation-delay:3s;">💕</div>
+    <div class="heart" style="left:88%;animation-duration:10s;animation-delay:6s;">❤️</div>
+</div>
+
+<div class="container">
+
+<!-- Opening -->
+<section class="hero">
+
+<div class="hero-box">
+
+<div class="small">
+একটা কথা অনেক বছর ধরে মনের মধ্যে ছিল...
+</div>
+
+<h1>
+আইরিন,<br>
+<span>তোমাকে একটা কথা বলার ছিল ❤️</span>
+</h1>
+
+<p>
+হয়তো এই কথাটা অনেক আগেই বলা উচিত ছিল।<br>
+কিন্তু কিছু অনুভূতি সময়ের সাথে হারিয়ে যায় না...
+বরং আরও গভীর হয়ে যায়।
+</p>
+
+<div class="scroll">
+↓ একটু নিচে এসো ↓
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 2017 Story -->
+<section class="section">
+
+<h2 class="section-title">
+🌸 গল্পটা শুরু হয়েছিল ২০১৭ সালে
+</h2>
+
+<div class="timeline">
+
+<div class="event">
+
+<div class="year">২০১৭</div>
+
+<div class="story">
+তখন আমরা একই ক্লাসে পড়তাম।
+
+সেই সময় তোমাকে প্রথম যখন দেখেছিলাম,
+জানি না কেন—তোমাকে আমার খুব ভালো লেগে গিয়েছিল।
+
+হয়তো তখন এটাকে
+<strong class="highlight">ভালো লাগা</strong>
+বলেই মনে হয়েছিল।
+
+কিন্তু একটা ব্যাপার সত্যি...
+
+তোমাকে দেখলেই আমার মনটা অন্যরকম হয়ে যেত।
+</div>
+
+</div>
+
+
+<div class="event">
+
+<div class="year">তারপর...</div>
+
+<div class="story">
+সময়ের সাথে অনেক কিছু বদলে গেল।
+
+ক্লাস শেষ হলো,
+দিনগুলো চলে গেল,
+কিন্তু তোমাকে পছন্দ করার সেই অনুভূতিটা
+কোথাও যেন থেকে গেল।
+
+অনেকবার ভেবেছি তোমাকে বলব...
+
+কিন্তু বলা হয়ে ওঠেনি।
+</div>
+
+</div>
+
+
+<div class="event">
+
+<div class="year">আজ</div>
+
+<div class="story">
+আজ অবশেষে সাহস করে
+সেই কথাটা তোমাকে বলে ফেলেছি।
+
+হয়তো অনেক দেরি হয়ে গেছে...
+
+কিন্তু অনুভূতিটা মিথ্যে ছিল না।
+আর আজও নেই।
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- Letter -->
+<section class="section">
+
+<h2 class="section-title">
+💌 তোমার জন্য কিছু কথা
+</h2>
+
+<div class="letter">
+
+আইরিন,
+
+আমি জানি না তুমি এই কথাগুলো কীভাবে নেবে।
+
+আমি তোমার কাছে কোনো উত্তর জোর করে চাই না।
+
+শুধু চেয়েছিলাম,
+তুমি যেন একদিন জানতে পারো—
+
+<strong class="highlight">
+২০১৭ সালে যে মেয়েটিকে আমার ভালো লেগেছিল,
+সে এত বছর পরেও আমার মনে রয়ে গেছে।
+</strong>
+
+হয়তো এতদিনে তুমি অনেক বদলে গেছো,
+আমিও বদলেছি।
+
+কিন্তু তোমাকে নিয়ে আমার সেই সুন্দর অনুভূতিটা
+আজও কোথাও হারিয়ে যায়নি।
+
+তাই আজ আর লুকিয়ে রাখতে চাইনি।
+
+আমি তোমাকে পছন্দ করি।
+
+অনেক আগে থেকেই করি। ❤️
+
+</div>
+
+<div class="signature">
+— ছাব্বির ❤️
+</div>
+
+</section>
+
+
+<!-- Music -->
+<div class="music">
+
+<button onclick="toggleMusic()" id="musicBtn">
+🎵 আমাদের গল্পের সাথে একটা গান
+</button>
+
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+
+<!-- Question -->
+<section class="section question">
+
+<h2>
+তাহলে আইরিন... ❤️
+</h2>
+
+<p>
+আমার কথাগুলো পড়ার পর<br>
+তোমার মনের কথাটা আমাকে জানাবে?
+</p>
+
+<div class="buttons">
+
+<button class="yes" onclick="answer('yes')">
+❤️ হ্যাঁ, আমিও তোমাকে পছন্দ করি
+</button>
+
+<button class="think" onclick="answer('think')">
+🌸 আমাকে একটু সময় দাও
+</button>
+
+</div>
+
+<div id="response"></div>
+
+</section>
+
+
+<footer>
+
+কিছু অনুভূতি বলা হয়তো কঠিন...<br>
+কিন্তু সত্যিকারের অনুভূতি লুকিয়ে রাখা আরও কঠিন। ❤️
+
+<br><br>
+
+Made with ❤️ for Irene
+
+</footer>
+
+</div>
+
+
+<script>
+
+function toggleMusic(){
+
+    const music=document.getElementById("music");
+    const btn=document.getElementById("musicBtn");
+
+    if(music.paused){
+
+        music.play();
+
+        btn.innerHTML="⏸️ গান বন্ধ করো";
+
+    }else{
+
+        music.pause();
+
+        btn.innerHTML="🎵 আমাদের গল্পের সাথে একটা গান";
+
+    }
+
+}
+
+
+function answer(type){
+
+    const response=document.getElementById("response");
+
+    response.style.display="block";
+
+    if(type==="yes"){
+
+        response.innerHTML=
+        "🥹❤️<br><br>"+
+        "এই একটা উত্তর হয়তো আমার অনেক বছরের অপেক্ষার সবচেয়ে সুন্দর উত্তর।"+
+        "<br><br>ধন্যবাদ, আইরিন। ❤️";
+
+    }else{
+
+        response.innerHTML=
+        "🌸❤️<br><br>"+
+        "ঠিক আছে। তোমার যতটা সময় দরকার নাও।"+
+        "<br><br>"+
+        "আমি শুধু চেয়েছিলাম তুমি আমার মনের কথাটা জানো।";
+
+    }
+
+    response.scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+
+}
+
+</script>
+
+</body>
+    </html>    text-align: center;
     border-radius: 28px;
     background: rgba(255,255,255,0.08);
     backdrop-filter: blur(15px);
